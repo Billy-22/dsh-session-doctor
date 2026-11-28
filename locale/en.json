@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session Doctor",
+    "description": "Finds Harness conversations that no longer load — a reused retry id, an open tail turn, a torn log tail — and repairs them, with a backup and the harness's own loader as the gatekeeper. Runs on the session root at start-up, and on demand through the session_doctor tool or /session-doctor."
+  }
+}

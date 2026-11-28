@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "会话医生",
+    "description": "找出打不开的 Harness 会话——复用重试 id、未闭合的尾部轮次、损坏的日志尾部——并修复它们：改写前先备份，改写后用 Harness 自己的加载器验收。插件启动时扫描会话目录，也可以随时用 session_doctor 工具或 /session-doctor 命令手动执行。"
+  }
+}

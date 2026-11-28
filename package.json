@@ -1,0 +1,77 @@
+{
+  "name": "dsh-session-doctor",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Repairs DeepSeek Harness session logs that fail to load or render (reused llm/retry ids, an open tail turn, a torn Zstandard tail), automatically on start and on demand.",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "session",
+    "repair",
+    "recovery"
+  ],
+  "license": "MIT",
+  "author": "Billy-22 <Billy-22@users.noreply.github.com>",
+  "homepage": "https://github.com/Billy-22/dsh-session-doctor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Billy-22/dsh-session-doctor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Billy-22/dsh-session-doctor/issues"
+  },
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./repair": "./lib/repair.js",
+    "./scan": "./lib/scan.js",
+    "./bin": "./bin/session-doctor.mjs",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "bin": {
+    "dsh-session-doctor": "./bin/session-doctor.mjs"
+  },
+  "files": [
+    "lib/",
+    "bin/",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "engines": {
+      "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+- insert:
+    - id: session-doctor
+      name: dsh-session-doctor
+      config:
+        scanOnStart: true
+        startDelayMs: 6000
+        autoRepair: true
+        quietSeconds: 180
+        scanIntervalMinutes: 0
