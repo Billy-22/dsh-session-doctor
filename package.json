@@ -1,9 +1,9 @@
 {
   "name": "dsh-session-doctor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "type": "module",
-  "description": "Repairs DeepSeek Harness session logs that fail to load or render (reused llm/retry ids, an open tail turn, a torn Zstandard tail), automatically on start and on demand.",
+  "description": "修复打不开的 Harness 会话：复用重试 id、未闭合的尾部轮次、损坏的日志尾部。改写前先备份，改写后交给 Harness 自己的加载器验收；启动时自动扫描，也可手动执行。",
   "keywords": [
     "deepseek",
     "deepseek-harness",
@@ -43,7 +43,7 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
-    "README.zh.md",
+    "README.en.md",
     "LICENSE"
   ],
   "engines": {

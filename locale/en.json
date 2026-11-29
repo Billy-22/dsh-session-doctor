@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Session Doctor",
-    "description": "Finds Harness conversations that no longer load — a reused retry id, an open tail turn, a torn log tail — and repairs them, with a backup and the harness's own loader as the gatekeeper. Runs on the session root at start-up, and on demand through the session_doctor tool or /session-doctor."
+    "title": "会话医生",
+    "description": "修复打不开的 Harness 会话：复用重试 id、未闭合的尾部轮次、损坏的日志尾部。改写前先备份，改写后交给 Harness 自己的加载器验收；最近写过的会话自动跳过。启动时自动扫描，也可用 session_doctor 工具或 /session-doctor 手动执行。"
   }
 }
