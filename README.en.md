@@ -35,9 +35,22 @@ numbers, and malformed headers.
 
 ## Install
 
-Install it as a bundle through the Harness plugin manager (`install_bundle`), pointing at the
-package directory — or at the npm package once it is on a registry. The bundle patch inserts one
-entry:
+**From GitHub** (both the market and the CLI accept the `github:` prefix; no npm package needed):
+
+```
+dsh plugin --profile desktop add github:Billy-22/dsh-session-doctor
+```
+
+**From the release tarball** (same result, skips git):
+
+```
+dsh plugin --profile desktop add -w https://github.com/Billy-22/dsh-session-doctor/releases/latest/download/dsh-session-doctor-0.1.1.tgz
+```
+
+`plugin_manager install_bundle` pointed at the package directory also works while developing. This
+bundle ships its own `cordis.patch.yml`, so the profile's `cordis.patch.yml` gains **no** row —
+`dsh-session-doctor` appearing in `dsh.profile.bundles` is what says it installed. The config shape
+it inserts is:
 
 ```yaml
 - insert:

@@ -31,8 +31,21 @@
 
 ## 安装
 
-通过 Harness 的插件管理器以 bundle 方式安装（`install_bundle`，指向包目录）；发布到 registry
-之后也可以直接装 npm 包。插件补丁会插入一个条目：
+**从 GitHub 装**（市场和 CLI 都支持 `github:` 前缀，不需要 npm 包）：
+
+```
+dsh plugin --profile desktop add github:Billy-22/dsh-session-doctor
+```
+
+**从 release 里的 tgz 装**（和上面等价，只是不经过 git）：
+
+```
+dsh plugin --profile desktop add -w https://github.com/Billy-22/dsh-session-doctor/releases/latest/download/dsh-session-doctor-0.1.1.tgz
+```
+
+本地开发时用 `plugin_manager install_bundle` 指向包目录也可以。这个包自带 `cordis.patch.yml`，所以
+装完 profile 的 `cordis.patch.yml` **不会**多出一行——`dsh.profile.bundles` 里出现
+`dsh-session-doctor` 才说明装上了。它往里插入的配置形状是：
 
 ```yaml
 - insert:
